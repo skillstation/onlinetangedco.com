@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKILL STATION TNPSC ACADEMY - TNEB AE Exam Paper 1 Topic Test</title>
+<style>
+:root{--blue:#4d87c6;--blue-dark:#326fae;--blue-pale:#eaf5fc;--ink:#263445;--muted:#6c7a89;--line:#d8e0e8;--surface:#fff;--bg:#f4f7fa;--green:#218653;--green-pale:#e7f5ed;--orange:#c46b16;--orange-pale:#fff2e3;--red:#b74747}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.topbar{height:54px;background:#292d32;color:#fff;display:flex;align-items:center;padding:0 22px;justify-content:space-between;gap:12px}
+.brand{font-weight:700;letter-spacing:.2px;line-height:1.2}.brand-sub{font-size:12px;font-weight:400;color:#cbd4dd;display:block}.topbar small{color:#cbd4dd;white-space:nowrap}
+.app{max-width:1500px;margin:0 auto;padding:16px 18px 28px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.section-label{font-size:13px;color:var(--muted);font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+.timer{display:flex;align-items:center;gap:9px;background:white;border:1px solid var(--line);padding:8px 13px;border-radius:9px;font-variant-numeric:tabular-nums}
+.timer strong{font-size:17px;letter-spacing:.04em}.timer.warn{color:var(--red);border-color:#e5b5b5;background:#fff8f8}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:16px;align-items:start}
+.main-card,.side-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px #1e3a5a08}
+.card-head{background:var(--blue);color:white;padding:13px 18px;border-radius:11px 11px 0 0;font-weight:650;display:flex;justify-content:space-between;align-items:center}
+.question-body{padding:24px 25px 20px;min-height:490px}
+.q-number{font-size:13px;color:var(--blue-dark);font-weight:700;margin-bottom:13px}
+.scenario{font-size:14px;color:#465464;margin:0 0 18px;line-height:1.6;background:#f8fbff;border-left:3px solid var(--blue);padding:9px 13px;border-radius:0 6px 6px 0}
+.prompt{font-size:18px;line-height:1.5;font-weight:700;margin:0 0 20px;color:#263445}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:9px;padding:13px 14px;cursor:pointer;transition:.15s;background:#fff}
+.option:hover{border-color:#8db4dc;background:#f8fbff}.option.selected{border-color:var(--blue);background:#eef6ff;box-shadow:inset 0 0 0 1px var(--blue)}
+.option input{accent-color:var(--blue);margin:4px 0 0;width:16px;height:16px;flex:0 0 auto}
+.opt-letter{font-weight:700;color:var(--blue-dark);min-width:22px}.opt-text{color:#344253}
+.actions{border-top:1px solid var(--line);padding:15px 18px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:white;color:#344253;padding:9px 13px;min-height:38px;transition:.15s}
+button:hover{border-color:#8caac8;background:#f7fbff}button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--blue);border-color:var(--blue);color:white}.primary:hover{background:var(--blue-dark);color:white}
+.review-btn.active{background:var(--orange-pale);border-color:#e7b77e;color:#95500d}
+.push{flex:1}.side-card{padding:16px}.side-title{font-weight:700;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:9px 10px;display:flex;align-items:center;gap:8px;min-height:54px}
+.stat-dot{width:27px;height:27px;border-radius:7px;display:grid;place-items:center;font-weight:750;font-size:12px;background:#edf0f3;color:#596675;flex:0 0 auto}
+.stat.answered .stat-dot{background:var(--green-pale);color:var(--green)}.stat.review .stat-dot{background:var(--orange-pale);color:var(--orange)}
+.stat span:last-child{font-size:12px;line-height:1.2;color:#526071}.stat b{display:block;font-size:15px;color:#293747}
+.palette-title{font-weight:700;font-size:13px;margin:4px 0 11px}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pal-btn{height:40px;padding:0;border-radius:8px;font-weight:650;font-size:14px;background:#f5f7f9}
+.pal-btn.current{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 0 0 2px #d9eafb}
+.pal-btn.answered{background:var(--green-pale);border-color:#a9d5bb;color:var(--green)}
+.pal-btn.review{background:var(--orange-pale);border-color:#e8c08f;color:#98530f}
+.pal-btn.answered.review{background:#eee8fa;border-color:#c6b4e5;color:#6b4a9b}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;color:var(--muted);font-size:11px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:#e4e9ee}.legend .lg-a{background:#a9d5bb}.legend .lg-r{background:#e8c08f}
+.bottom-note{font-size:12px;color:var(--muted);margin:12px 2px 0}
+.results{padding:25px}.score{font-size:42px;font-weight:800;color:var(--blue-dark);line-height:1.1}.result-grid{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0}.result-pill{background:#f3f7fb;border:1px solid var(--line);padding:10px 14px;border-radius:8px}
+.sync-banner{padding:11px 14px;border-radius:8px;font-size:13px;margin:14px 0;border:1px solid var(--line);background:#f8fbff;color:#344253}
+.sync-banner.ok{background:var(--green-pale);border-color:#a9d5bb;color:var(--green)}
+.sync-banner.err{background:#fff3f1;border-color:#e5b5b5;color:var(--red)}
+.explanation{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.explanation h3{font-size:15px;margin:0 0 10px}.explain-row{padding:9px 11px;border-radius:7px;background:#f7f9fb;margin:7px 0;font-size:13px}.explain-row.good{background:var(--green-pale)}.explain-row.bad{background:#fff3f1}
+.hidden{display:none!important}
+
+/* Landing / Home Page & Modal Styles */
+.home-wrap{max-width:960px;margin:24px auto;padding:0 16px}
+.home-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:start}
+.home-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px #1e3a5a08;overflow:hidden}
+.home-body{padding:22px}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:10px}
+.badge.open{background:var(--green-pale);color:var(--green)}
+.badge.closed{background:var(--orange-pale);color:var(--orange)}
+.countdown-box{background:#f3f7fb;border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center;margin:14px 0}
+.countdown-title{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.countdown-clock{font-size:28px;font-weight:800;color:var(--blue-dark);font-variant-numeric:tabular-nums;margin-top:4px}
+.info-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.info-table td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.info-table td:first-child{font-weight:650;color:var(--muted);width:36%}
+.proc-list{margin:10px 0 0;padding-left:18px;font-size:14px;color:#344253;line-height:1.65}
+.proc-list li{margin-bottom:6px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;font-weight:650;margin-bottom:5px;color:#263445}
+.form-group input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.form-group input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #d9eafb}
+.form-hint{font-size:12px;color:var(--muted);margin-top:4px}
+.form-err{font-size:12px;color:var(--red);margin-top:6px;font-weight:600}
+.full-btn{width:100%;padding:11px 16px;font-weight:650;font-size:15px}
+.locked-note{background:var(--orange-pale);border:1px solid #e7b77e;color:#8a4808;padding:12px 14px;border-radius:8px;font-size:13px;line-height:1.5}
+
+/* Modal Popup */
+.modal-backdrop{position:fixed;inset:0;background:rgba(20,30,45,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.modal-box{background:#fff;border-radius:12px;max-width:520px;width:100%;border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.2);overflow:hidden}
+.modal-body{padding:20px 22px;font-size:14px;line-height:1.6}
+.modal-summary{background:#f4f8fc;border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin:12px 0;font-size:13px}
+.modal-actions{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;background:#fafbfd}
+
+@media(max-width:850px){.layout,.home-grid{grid-template-columns:1fr}.side-card{order:-1}.question-body{min-height:0}.stats{grid-template-columns:repeat(3,1fr)}.palette{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:520px){.app{padding:11px}.topbar{padding:8px 14px;height:auto;flex-direction:column;align-items:flex-start}.toolbar{align-items:flex-start}.stats{grid-template-columns:repeat(2,1fr)}.palette{grid-template-columns:repeat(5,1fr)}.question-body{padding:18px 15px}.card-head{padding:12px 15px}.prompt{font-size:17px}.actions{padding:13px}.push{display:none}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">SKILL STATION TNPSC ACADEMY<span class="brand-sub">TNEB AE Exam – Paper 1 – Topic Test (Basic)</span></div>
+  <small id="topCandidateInfo">25 questions · 1 mark each</small>
+</header>
+
+<!-- HOME / EXAM PORTAL VIEW -->
+<div id="homeView" class="home-wrap">
+  <div class="home-grid">
+    <div class="home-card">
+      <div class="card-head">
+        <span>Exam Overview &amp; Schedule</span>
+        <span>Level: Basic</span>
+      </div>
+      <div class="home-body">
+        <span id="windowStatusBadge" class="badge closed">Checking Exam Window...</span>
+        <div class="countdown-box">
+          <div class="countdown-title" id="countdownLabel">Exam starts in</div>
+          <div class="countdown-clock" id="portalCountdown">-- hrs -- mins -- secs</div>
+        </div>
+
+        <table class="info-table">
+          <tr>
+            <td>Exam Window</td>
+            <td id="examWindowDisplay">Saturday 6:00 PM to Sunday 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Test Topics</td>
+            <td>
+              <strong>Topic A:</strong> Percentage (10 Qs)<br>
+              <strong>Topic B:</strong> Simple Interest (7 Qs)<br>
+              <strong>Topic C:</strong> Compound Interest (8 Qs)
+            </td>
+          </tr>
+          <tr>
+            <td>Total Questions</td>
+            <td>25 Questions · 30 Minutes Duration</td>
+          </tr>
+          <tr>
+            <td>Marking Scheme</td>
+            <td>+1 mark for correct answer · 0 for incorrect/unanswered</td>
+          </tr>
+        </table>
+
+        <h3 style="font-size:15px;margin:16px 0 6px;color:var(--blue-dark)">Exam Procedure &amp; Instructions</h3>
+        <ol class="proc-list">
+          <li>The exam portal is strictly active only during the scheduled window (<strong>Saturday 6:00 PM to Sunday 6:00 PM</strong>).</li>
+          <li>Enter your <strong>Full Name</strong>, <strong>Email ID</strong>, and <strong>Password</strong> (your Date of Birth in <code>DDMMYY</code> format, e.g., <code>150898</code>) to register your session.</li>
+          <li>Click <strong>Start Quiz</strong> and review the exam summary pop-up before launching the test timer.</li>
+          <li>Choose the single most appropriate option for each question. Select option <strong>(e) Answer not known</strong> if you do not know the answer.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="home-card">
+      <div class="card-head">
+        <span>Candidate Login</span>
+        <span>Step 1 of 2</span>
+      </div>
+      <div class="home-body">
+        <div id="closedWindowMessage" class="locked-note">
+          <strong>Exam Portal Locked:</strong> The quiz can only be started between <strong>Saturday 6:00 PM and Sunday 6:00 PM</strong>. Please wait for the countdown timer to reach zero.
+        </div>
+
+        <form id="loginForm" class="hidden" novalidate>
+          <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">The exam window is currently open. Enter your details below to proceed to the test.</p>
+          <div class="form-group">
+            <label for="candidateName">Full Name</label>
+            <input type="text" id="candidateName" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="candidateEmail">Email ID</label>
+            <input type="email" id="candidateEmail" placeholder="candidate@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="candidatePassword">Password (DOB in DDMMYY format)</label>
+            <input type="password" id="candidatePassword" placeholder="e.g., 140599" maxlength="12" required>
+            <div class="form-hint">Enter your Date of Birth in DDMMYY format.</div>
+          </div>
+          <div id="loginError" class="form-err hidden"></div>
+          <button type="submit" id="openModalBtn" class="primary full-btn" style="margin-top:10px">Start Quiz →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRE-QUIZ INFO POPUP MODAL -->
+<div id="quizInfoModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="card-head">
+      <span>Confirm Exam Details</span>
+      <span>TNEB AE Paper 1</span>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0">Please verify your session details and exam rules before starting:</p>
+      <div class="modal-summary">
+        <div><strong>Candidate Name:</strong> <span id="modalName"></span></div>
+        <div><strong>Candidate Email:</strong> <span id="modalEmail"></span></div>
+        <div><strong>DOB Password:</strong> <span id="modalPwd"></span></div>
+        <div><strong>Topics:</strong> Percentage, Simple Interest &amp; Compound Interest</div>
+        <div><strong>Questions &amp; Time:</strong> 25 Questions · 30 Minutes</div>
+      </div>
+      <ul style="margin:0;padding-left:18px;font-size:13px;color:#465464">
+        <li>The 30-minute timer begins immediately once you click <strong>Begin Test Now</strong>.</li>
+        <li>Your answers are saved automatically as you navigate between questions.</li>
+        <li>Your Timestamp, Name, Email, and Score will be recorded to Google Sheets upon submission.</li>
+      </ul>
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="cancelModalBtn">Cancel</button>
+      <button type="button" id="confirmStartBtn" class="primary">Begin Test Now →</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ INTERFACE VIEW -->
+<div id="quizAppView" class="app hidden">
+  <div class="toolbar">
+    <div class="section-label" id="sectionLabel">Topic A – Percentage</div>
+    <div class="timer" id="timerBox"><span>Time left</span><strong id="timer">30:00</strong></div>
+  </div>
+  <div class="layout">
+    <main class="main-card">
+      <div class="card-head"><span id="headQuestion">Question 1</span><span id="marksText">+1 correct · 0 incorrect</span></div>
+      <section id="questionView">
+        <div class="question-body">
+          <div class="q-number" id="qNumber">QUESTION 01 / 25</div>
+          <p class="scenario" id="scenario"></p>
+          <h1 class="prompt" id="prompt"></h1>
+          <div class="options" id="options"></div>
+        </div>
+        <div class="actions">
+          <button id="prevBtn">← Previous</button>
+          <button id="reviewBtn" class="review-btn">Mark for review</button>
+          <span class="push"></span>
+          <button id="clearBtn">Clear answer</button>
+          <button id="nextBtn" class="primary">Save &amp; Next →</button>
+          <button id="submitBtn">Submit quiz</button>
+        </div>
+      </section>
+      <section id="resultView" class="results hidden"></section>
+    </main>
+    <aside class="side-card">
+      <h2 class="side-title">Question palette</h2>
+      <div class="stats">
+        <div class="stat answered"><span class="stat-dot" id="answeredCount">0</span><span>Answered</span></div>
+        <div class="stat"><span class="stat-dot" id="notAnsweredCount">0</span><span>Not answered</span></div>
+        <div class="stat"><span class="stat-dot" id="notVisitedCount">25</span><span>Not visited</span></div>
+        <div class="stat review"><span class="stat-dot" id="reviewCount">0</span><span>Marked for review</span></div>
+        <div class="stat"><span class="stat-dot" id="answeredReviewCount">0</span><span>Answered &amp; review</span></div>
+      </div>
+      <div class="palette-title">Choose a question</div>
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg-a"></i>Answered</span><span><i class="lg-r"></i>Review</span><span><i></i>Not visited / unanswered</span></div>
+      <p class="bottom-note">Instructions: Choose the single most appropriate option for each question. Option (e) should be selected if you do not know the answer.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// EDITABLE EXAM WINDOW CONFIGURATION
+// Day mapping: 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday,
+//              4 = Thursday, 5 = Friday, 6 = Saturday
+// Default: Saturday 6:00 PM (day 6, 18:00) to Sunday 6:00 PM (day 0, 18:00)
+// ============================================================================
+const EXAM_WINDOW_CONFIG = {
+  startDay: 6,      // Saturday
+  startHour: 18,    // 6:00 PM (24-hour format)
+  startMinute: 0,
+  endDay: 0,        // Sunday
+  endHour: 18,      // 6:00 PM (24-hour format)
+  endMinute: 0,
+  forceOpenForTesting: false // Set to true if you want to bypass the time check during testing
+};
+
+// ============================================================================
+// GOOGLE APPS SCRIPT WEB APP CONFIGURATION
+// ============================================================================
+const DEPLOYMENT_ID = "AKfycbxzNZjPYjASDOnNogDlla2vwr49sq1W_DgcTFbuqxYYjPWZ3OqRl9mUSLw3SIUuVddKbg";
+const API_ENDPOINT_URL = `https://script.google.com/macros/s/${DEPLOYMENT_ID}/exec`;
+
+const QUESTIONS = [
+  {
+    "id": 1,
+    "topic": "Topic A – Percentage",
+    "scenario": "Topic A – Percentage · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "Find 20% of 500.",
+    "choices": [
+      {"key": "a", "text": "80"},
+      {"key": "b", "text": "100"},
+      {"key": "c", "text": "120"},
+      {"key": "d", "text": "250"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["b"],
+    "explanations": {
+      "b": "20% of 500 = (20 / 100) × 500 = 100."
+    }
+  },
+  {
+    "id": 2,
+    "topic": "Topic A – Percentage",
+    "scenario": "Topic A – Percentage · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "Convert 7/13 into a percentage.",
+    "choices": [
+      {"key": "a", "text": "51.25%"},
+      {"key": "b", "text": "52.50%"},
+      {"key": "c", "text": "53.85%"},
+      {"key": "d", "text": "54.15%"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["c"],
+    "explanations": {
+      "c": "(7 / 13) × 100 = 700 / 13 ≈ 53.85%."
+    }
+  },
+  {
+    "id": 3,
+    "topic": "Topic A – Percentage",
+    "scenario": "Topic A – Percentage · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "A student scores 72 marks out of 90. Find the percentage of marks obtained.",
+    "choices": [
+      {"key": "a", "text": "72%"},
+      {"key": "b", "text": "75%"},
+      {"key": "c", "text": "80%"},
+      {"key": "d", "text": "85%"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["c"],
+    "explanations": {
+      "c": "(72 / 90) × 100 = (4 / 5) × 100 = 80%."
+    }
+  },
+  {
+    "id": 4,
+    "topic": "Topic A – Percentage",
+    "scenario": "Topic A – Percentage · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "The price of a book is ₹400. If its price is increased by 10%, find the new price.",
+    "choices": [
+      {"key": "a", "text": "₹410"},
+      {"key": "b", "text": "₹420"},
+      {"key": "c", "text": "₹440"},
+      {"key": "d", "text": "₹450"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["c"],
+    "explanations": {
+      "c": "Increase = 10% of 400 = ₹40. New price = 400 + 40 = ₹440."
+    }
+  },
+  {
+    "id": 5,
+    "topic": "Topic A – Percentage",
+    "scenario": "Topic A – Percentage · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "The population of a town is 20,000. If the population decreases by 5%, find the new population.",
+    "choices": [
+      {"key": "a", "text": "18,500"},
+      {"key": "b", "text": "19,000"},
+      {"key": "c", "text": "19,500"},
+      {"key": "d", "text": "19,900"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["b"],
+    "explanations": {
+      "b": "Decrease = 5% of 20,000 = 1,000. New population = 20,000 − 1,000 = 19,000."
+    }
+  },
+  {
+    "id": 6,
+    "topic": "Topic A – Percentage",
+    "scenario": "Topic A – Percentage · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "A number is increased by 20% and becomes 240. Find the original number.",
+    "choices": [
+      {"key": "a", "text": "180"},
+      {"key": "b", "text": "192"},
+      {"key": "c", "text": "200"},
+      {"key": "d", "text": "220"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["c"],
+    "explanations": {
+      "c": "120% of original number = 240 ⇒ Original number = 240 / 1.20 = 200."
+    }
+  },
+  {
+    "id": 7,
+    "topic": "Topic A – Percentage",
+    "scenario": "Topic A – Percentage · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "The price of an article is ₹800. After a discount of 15%, find its selling price.",
+    "choices": [
+      {"key": "a", "text": "₹640"},
+      {"key": "b", "text": "₹680"},
+      {"key": "c", "text": "₹720"},
+      {"key": "d", "text": "₹785"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["b"],
+    "explanations": {
+      "b": "Discount = 15% of 800 = ₹120. Selling price = 800 − 120 = ₹680."
+    }
+  },
+  {
+    "id": 8,
+    "topic": "Topic A – Percentage",
+    "scenario": "Topic A – Percentage · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "A person's salary is increased from ₹20,000 to ₹23,000. Find the percentage increase in salary.",
+    "choices": [
+      {"key": "a", "text": "12%"},
+      {"key": "b", "text": "13.04%"},
+      {"key": "c", "text": "15%"},
+      {"key": "d", "text": "30%"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["c"],
+    "explanations": {
+      "c": "Increase = ₹3,000. Percentage increase = (3,000 / 20,000) × 100 = 15%."
+    }
+  },
+  {
+    "id": 9,
+    "topic": "Topic A – Percentage",
+    "scenario": "Topic A – Percentage · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "If 40% of a number is 160, find 25% of the same number.",
+    "choices": [
+      {"key": "a", "text": "80"},
+      {"key": "b", "text": "100"},
+      {"key": "c", "text": "120"},
+      {"key": "d", "text": "400"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["b"],
+    "explanations": {
+      "b": "40% = 160 ⇒ 1% = 4 ⇒ 25% = 25 × 4 = 100."
+    }
+  },
+  {
+    "id": 10,
+    "topic": "Topic A – Percentage",
+    "scenario": "Topic A – Percentage · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "Successive Discounts: The marked price of an article is ₹1,000. A shopkeeper offers a discount of 10%, followed by another discount of 5% on the reduced price. Find the final selling price and the equivalent single discount percentage.",
+    "choices": [
+      {"key": "a", "text": "₹850, 15%"},
+      {"key": "b", "text": "₹855, 14.5%"},
+      {"key": "c", "text": "₹860, 14%"},
+      {"key": "d", "text": "₹845, 15.5%"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["b"],
+    "explanations": {
+      "b": "After 10% discount: ₹900. After 5% on ₹900: 900 − 45 = ₹855. Equivalent single discount = (145 / 1,000) × 100 = 14.5%."
+    }
+  },
+  {
+    "id": 11,
+    "topic": "Topic B – Simple Interest",
+    "scenario": "Topic B – Simple Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "Find the simple interest on ₹5,000 at 10% per annum for 2 years.",
+    "choices": [
+      {"key": "a", "text": "₹500"},
+      {"key": "b", "text": "₹1,000"},
+      {"key": "c", "text": "₹1,050"},
+      {"key": "d", "text": "₹6,000"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["b"],
+    "explanations": {
+      "b": "SI = (P × R × T) / 100 = (5,000 × 10 × 2) / 100 = ₹1,000."
+    }
+  },
+  {
+    "id": 12,
+    "topic": "Topic B – Simple Interest",
+    "scenario": "Topic B – Simple Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "Find the total amount payable on ₹8,000 borrowed at 5% simple interest per annum for 3 years.",
+    "choices": [
+      {"key": "a", "text": "₹1,200"},
+      {"key": "b", "text": "₹8,400"},
+      {"key": "c", "text": "₹9,200"},
+      {"key": "d", "text": "₹9,600"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["c"],
+    "explanations": {
+      "c": "SI = (8,000 × 5 × 3) / 100 = ₹1,200. Total Amount = 8,000 + 1,200 = ₹9,200."
+    }
+  },
+  {
+    "id": 13,
+    "topic": "Topic B – Simple Interest",
+    "scenario": "Topic B – Simple Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "A sum of ₹6,000 earns ₹900 as simple interest in 3 years. Find the annual rate of interest.",
+    "choices": [
+      {"key": "a", "text": "4%"},
+      {"key": "b", "text": "5%"},
+      {"key": "c", "text": "6%"},
+      {"key": "d", "text": "15%"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["b"],
+    "explanations": {
+      "b": "R = (SI × 100) / (P × T) = (900 × 100) / (6,000 × 3) = 5%."
+    }
+  },
+  {
+    "id": 14,
+    "topic": "Topic B – Simple Interest",
+    "scenario": "Topic B – Simple Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "A sum of money earns ₹800 as simple interest in 2 years at 5% per annum. Find the principal.",
+    "choices": [
+      {"key": "a", "text": "₹4,000"},
+      {"key": "b", "text": "₹6,000"},
+      {"key": "c", "text": "₹8,000"},
+      {"key": "d", "text": "₹10,000"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["c"],
+    "explanations": {
+      "c": "P = (SI × 100) / (R × T) = (800 × 100) / (5 × 2) = ₹8,000."
+    }
+  },
+  {
+    "id": 15,
+    "topic": "Topic B – Simple Interest",
+    "scenario": "Topic B – Simple Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "In how many years will ₹4,000 earn ₹800 as simple interest at 10% per annum?",
+    "choices": [
+      {"key": "a", "text": "1.5 years"},
+      {"key": "b", "text": "2 years"},
+      {"key": "c", "text": "2.5 years"},
+      {"key": "d", "text": "4 years"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["b"],
+    "explanations": {
+      "b": "T = (SI × 100) / (P × R) = (800 × 100) / (4,000 × 10) = 2 years."
+    }
+  },
+  {
+    "id": 16,
+    "topic": "Topic B – Simple Interest",
+    "scenario": "Topic B – Simple Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "A person deposits ₹10,000 at 8% simple interest per annum. Find the total interest earned after 6 months.",
+    "choices": [
+      {"key": "a", "text": "₹400"},
+      {"key": "b", "text": "₹800"},
+      {"key": "c", "text": "₹4,800"},
+      {"key": "d", "text": "₹10,400"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["a"],
+    "explanations": {
+      "a": "6 months = 0.5 years. SI = (10,000 × 8 × 0.5) / 100 = ₹400."
+    }
+  },
+  {
+    "id": 17,
+    "topic": "Topic B – Simple Interest",
+    "scenario": "Topic B – Simple Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "A person borrows ₹12,000 at 5% simple interest per annum for 2 years. Find the total amount to be repaid.",
+    "choices": [
+      {"key": "a", "text": "₹1,200"},
+      {"key": "b", "text": "₹12,600"},
+      {"key": "c", "text": "₹13,200"},
+      {"key": "d", "text": "₹14,400"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["c"],
+    "explanations": {
+      "c": "SI = (12,000 × 5 × 2) / 100 = ₹1,200. Total Amount = 12,000 + 1,200 = ₹13,200."
+    }
+  },
+  {
+    "id": 18,
+    "topic": "Topic C – Compound Interest",
+    "scenario": "Topic C – Compound Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "Find the compound interest on ₹5,000 at 10% per annum for 2 years, compounded annually.",
+    "choices": [
+      {"key": "a", "text": "₹1,000"},
+      {"key": "b", "text": "₹1,050"},
+      {"key": "c", "text": "₹1,100"},
+      {"key": "d", "text": "₹6,050"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["b"],
+    "explanations": {
+      "b": "Amount = 5,000 × (1.1)² = ₹6,050. CI = 6,050 − 5,000 = ₹1,050."
+    }
+  },
+  {
+    "id": 19,
+    "topic": "Topic C – Compound Interest",
+    "scenario": "Topic C – Compound Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "Find the total amount on ₹8,000 at 5% compound interest per annum for 2 years, compounded annually.",
+    "choices": [
+      {"key": "a", "text": "₹820"},
+      {"key": "b", "text": "₹8,800"},
+      {"key": "c", "text": "₹8,820"},
+      {"key": "d", "text": "₹9,000"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["c"],
+    "explanations": {
+      "c": "Amount = 8,000 × (1.05)² = 8,000 × 1.1025 = ₹8,820."
+    }
+  },
+  {
+    "id": 20,
+    "topic": "Topic C – Compound Interest",
+    "scenario": "Topic C – Compound Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "A sum of ₹10,000 is deposited at 10% compound interest per annum. Find the interest earned during the first year.",
+    "choices": [
+      {"key": "a", "text": "₹1,000"},
+      {"key": "b", "text": "₹1,100"},
+      {"key": "c", "text": "₹2,100"},
+      {"key": "d", "text": "₹11,000"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["a"],
+    "explanations": {
+      "a": "First year compound interest equals simple interest: 10% of 10,000 = ₹1,000."
+    }
+  },
+  {
+    "id": 21,
+    "topic": "Topic C – Compound Interest",
+    "scenario": "Topic C – Compound Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "A sum of ₹10,000 is deposited at 10% compound interest per annum. Find the interest earned during the second year.",
+    "choices": [
+      {"key": "a", "text": "₹1,000"},
+      {"key": "b", "text": "₹1,100"},
+      {"key": "c", "text": "₹2,100"},
+      {"key": "d", "text": "₹12,100"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["b"],
+    "explanations": {
+      "b": "Amount after 1st year = ₹11,000. Interest during 2nd year = 10% of 11,000 = ₹1,100."
+    }
+  },
+  {
+    "id": 22,
+    "topic": "Topic C – Compound Interest",
+    "scenario": "Topic C – Compound Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "Find the compound interest on ₹4,000 at 10% per annum for 1 year, compounded half-yearly.",
+    "choices": [
+      {"key": "a", "text": "₹400"},
+      {"key": "b", "text": "₹410"},
+      {"key": "c", "text": "₹420"},
+      {"key": "d", "text": "₹4,410"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["b"],
+    "explanations": {
+      "b": "Half-yearly rate = 5%, periods = 2. Amount = 4,000 × (1.05)² = ₹4,410. CI = 4,410 − 4,000 = ₹410."
+    }
+  },
+  {
+    "id": 23,
+    "topic": "Topic C – Compound Interest",
+    "scenario": "Topic C – Compound Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "Find the difference between simple interest and compound interest on ₹5,000 at 10% per annum for 2 years, compounded annually.",
+    "choices": [
+      {"key": "a", "text": "₹25"},
+      {"key": "b", "text": "₹50"},
+      {"key": "c", "text": "₹100"},
+      {"key": "d", "text": "₹500"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["b"],
+    "explanations": {
+      "b": "Difference for 2 years = P × (R / 100)² = 5,000 × (10 / 100)² = 5,000 × 0.01 = ₹50."
+    }
+  },
+  {
+    "id": 24,
+    "topic": "Topic C – Compound Interest",
+    "scenario": "Topic C – Compound Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "A person invests ₹10,000 at 10% compound interest per annum for 2 years. Find the difference between the amount at the end of the first year and the amount at the end of the second year.",
+    "choices": [
+      {"key": "a", "text": "₹100"},
+      {"key": "b", "text": "₹1,000"},
+      {"key": "c", "text": "₹1,100"},
+      {"key": "d", "text": "₹2,100"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["c"],
+    "explanations": {
+      "c": "Amount after 1 year = ₹11,000; Amount after 2 years = ₹12,100. Difference = 12,100 − 11,000 = ₹1,100."
+    }
+  },
+  {
+    "id": 25,
+    "topic": "Topic C – Compound Interest",
+    "scenario": "Topic C – Compound Interest · Instructions: Choose the single most appropriate option. Select (e) if you do not know the answer.",
+    "prompt": "A sum of ₹2,000 is invested at 5% compound interest per annum for 2 years. Find the total amount at the end of 2 years.",
+    "choices": [
+      {"key": "a", "text": "₹205"},
+      {"key": "b", "text": "₹2,200"},
+      {"key": "c", "text": "₹2,205"},
+      {"key": "d", "text": "₹2,250"},
+      {"key": "e", "text": "Answer not known"}
+    ],
+    "answers": ["c"],
+    "explanations": {
+      "c": "Amount = 2,000 × (1.05)² = 2,000 × 1.1025 = ₹2,205."
+    }
+  }
+];
+
+const QUIZ_DURATION_MINUTES = 30;
+let current = 0;
+let remaining = QUIZ_DURATION_MINUTES * 60;
+let submitted = false;
+let quizStarted = false;
+let clock = null;
+
+// Front-end store for candidate details & API payload
+const candidateSession = {
+  name: "",
+  email: "",
+  password: "",
+  startedAt: null,
+  submittedAt: null
+};
+
+const state = QUESTIONS.map(() => ({answer: [], visited:false, review:false}));
+const $ = id => document.getElementById(id);
+const multiSelect = q => q.answers.length > 1;
+const same = (a,b) => a.length===b.length && [...a].sort().every((v,i)=>v===[...b].sort()[i]);
+
+// ============================================================================
+// EXAM WINDOW VALIDATION & COUNTDOWN LOGIC
+// ============================================================================
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+function formatTime12(hour, minute) {
+  const period = hour >= 12 ? "PM" : "AM";
+  const h12 = hour % 12 === 0 ? 12 : hour % 12;
+  const mm = String(minute).padStart(2, "0");
+  return `${h12}:${mm} ${period}`;
+}
+
+function getWindowState(now = new Date()) {
+  const cfg = EXAM_WINDOW_CONFIG;
+  const startMinOfWeek = cfg.startDay * 1440 + cfg.startHour * 60 + cfg.startMinute;
+  const endMinOfWeek = cfg.endDay * 1440 + cfg.endHour * 60 + cfg.endMinute;
+
+  const startOfWeek = new Date(now);
+  startOfWeek.setHours(0, 0, 0, 0);
+  startOfWeek.setDate(now.getDate() - now.getDay());
+
+  let windowStart = new Date(startOfWeek);
+  windowStart.setDate(startOfWeek.getDate() + cfg.startDay);
+  windowStart.setHours(cfg.startHour, cfg.startMinute, 0, 0);
+
+  let windowEnd = new Date(startOfWeek);
+  windowEnd.setDate(startOfWeek.getDate() + cfg.endDay);
+  windowEnd.setHours(cfg.endHour, cfg.endMinute, 0, 0);
+
+  if (endMinOfWeek <= startMinOfWeek) {
+    if (now < windowEnd) {
+      windowStart.setDate(windowStart.getDate() - 7);
+    } else {
+      windowEnd.setDate(windowEnd.getDate() + 7);
+    }
+  }
+
+  if (now >= windowEnd) {
+    windowStart.setDate(windowStart.getDate() + 7);
+    windowEnd.setDate(windowEnd.getDate() + 7);
+  }
+
+  const isOpen = cfg.forceOpenForTesting || (now >= windowStart && now < windowEnd);
+  const targetTime = isOpen ? windowEnd : windowStart;
+  const diffMs = Math.max(0, targetTime - now);
+
+  return { isOpen, diffMs, windowStart, windowEnd };
+}
+
+function formatDurationHMS(ms) {
+  const totalSec = Math.floor(ms / 1000);
+  const hrs = Math.floor(totalSec / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  return `${String(hrs).padStart(2, "0")} hrs ${String(mins).padStart(2, "0")} mins ${String(secs).padStart(2, "0")} secs`;
+}
+
+function updatePortalClock() {
+  if (quizStarted) return;
+  const { isOpen, diffMs } = getWindowState(new Date());
+  const badge = $('windowStatusBadge');
+  const label = $('countdownLabel');
+  const clockEl = $('portalCountdown');
+  const loginForm = $('loginForm');
+  const closedMsg = $('closedWindowMessage');
+
+  if (isOpen) {
+    badge.textContent = "LIVE · EXAM WINDOW OPEN";
+    badge.className = "badge open";
+    label.textContent = "Exam window closes in";
+    clockEl.textContent = formatDurationHMS(diffMs);
+    loginForm.classList.remove('hidden');
+    closedMsg.classList.add('hidden');
+  } else {
+    badge.textContent = "UPCOMING · PORTAL CLOSED";
+    badge.className = "badge closed";
+    label.textContent = "Exam starts in";
+    clockEl.textContent = formatDurationHMS(diffMs);
+    loginForm.classList.add('hidden');
+    closedMsg.classList.remove('hidden');
+  }
+}
+
+function initHomePortal() {
+  const cfg = EXAM_WINDOW_CONFIG;
+  $('examWindowDisplay').textContent =
+    `${DAY_NAMES[cfg.startDay]} ${formatTime12(cfg.startHour, cfg.startMinute)} to ${DAY_NAMES[cfg.endDay]} ${formatTime12(cfg.endHour, cfg.endMinute)}`;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('tneb_ae_candidate') || 'null');
+    if (saved && saved.name) $('candidateName').value = saved.name;
+    if (saved && saved.email) $('candidateEmail').value = saved.email;
+    if (saved && saved.password) $('candidatePassword').value = saved.password;
+  } catch (e) {}
+
+  updatePortalClock();
+  setInterval(updatePortalClock, 1000);
+}
+
+// Handle Start Quiz click -> validate non-empty & open info popup
+$('loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const { isOpen } = getWindowState(new Date());
+  if (!isOpen) {
+    updatePortalClock();
+    return;
+  }
+
+  const name = $('candidateName').value.trim();
+  const email = $('candidateEmail').value.trim();
+  const pwd = $('candidatePassword').value.trim();
+  const errEl = $('loginError');
+
+  if (!name || !email || !pwd) {
+    errEl.textContent = "Please enter your Name, Email ID, and DOB Password (DDMMYY) to continue.";
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  errEl.classList.add('hidden');
+  candidateSession.name = name;
+  candidateSession.email = email;
+  candidateSession.password = pwd;
+
+  try {
+    localStorage.setItem('tneb_ae_candidate', JSON.stringify({
+      name: candidateSession.name,
+      email: candidateSession.email,
+      password: candidateSession.password
+    }));
+  } catch (err) {}
+
+  $('modalName').textContent = name;
+  $('modalEmail').textContent = email;
+  $('modalPwd').textContent = pwd;
+  $('quizInfoModal').classList.remove('hidden');
+});
+
+$('cancelModalBtn').onclick = () => {
+  $('quizInfoModal').classList.add('hidden');
+};
+
+$('confirmStartBtn').onclick = () => {
+  $('quizInfoModal').classList.add('hidden');
+  $('homeView').classList.add('hidden');
+  $('quizAppView').classList.remove('hidden');
+
+  quizStarted = true;
+  candidateSession.startedAt = new Date().toISOString();
+  $('topCandidateInfo').textContent = `${candidateSession.name} (${candidateSession.email}) · 25 Qs`;
+
+  state[0].visited = true;
+  render();
+  clock = setInterval(tick, 1000);
+};
+
+// ============================================================================
+// QUIZ NAVIGATION & SUBMISSION TO GOOGLE SHEETS APPS SCRIPT
+// ============================================================================
+function selected(qIndex,key){return state[qIndex].answer.includes(key)}
+function visit(index){current=index;state[index].visited=true;render()}
+function render(){
+  const q=QUESTIONS[current], s=state[current];
+  $('sectionLabel').textContent=q.topic;
+  $('headQuestion').textContent=`Question ${q.id}`;
+  $('qNumber').textContent=`QUESTION ${String(q.id).padStart(2,'0')} / ${QUESTIONS.length}`;
+  $('scenario').textContent=q.scenario;
+  $('prompt').textContent=q.prompt;
+  $('options').innerHTML='';
+  q.choices.forEach(choice=>{
+    const label=document.createElement('label');
+    label.className='option'+(selected(current,choice.key)?' selected':'');
+    const input=document.createElement('input');
+    input.type=multiSelect(q)?'checkbox':'radio';input.name='answer';input.checked=selected(current,choice.key);
+    input.disabled=submitted;
+    input.addEventListener('change',()=>{
+      if(multiSelect(q)){
+        const arr=state[current].answer;
+        state[current].answer=input.checked?[...arr,choice.key]:arr.filter(x=>x!==choice.key);
+      }else state[current].answer=[choice.key];
+      render();
+    });
+    const letter=document.createElement('span');letter.className='opt-letter';letter.textContent=`(${choice.key})`;
+    const text=document.createElement('span');text.className='opt-text';text.textContent=choice.text;
+    label.append(input,letter,text);$('options').append(label);
+  });
+  $('prevBtn').disabled=current===0||submitted;
+  $('nextBtn').textContent=current===QUESTIONS.length-1?'Save answer':'Save & Next →';
+  $('nextBtn').disabled=submitted;
+  $('reviewBtn').textContent=s.review?'Remove review mark':'Mark for review';
+  $('reviewBtn').classList.toggle('active',s.review);$('reviewBtn').disabled=submitted;
+  $('clearBtn').disabled=submitted||s.answer.length===0;
+  $('submitBtn').disabled=submitted;
+  renderPalette();renderStats();
+}
+function renderPalette(){
+  $('palette').innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const s=state[i],b=document.createElement('button');
+    b.className='pal-btn'+(i===current?' current':'')+(s.answer.length?' answered':'')+(s.review?' review':'');
+    b.textContent=q.id;b.title=`Question ${q.id}${s.answer.length?' · Answered':''}${s.review?' · Marked for review':''}`;
+    b.addEventListener('click',()=>visit(i));$('palette').append(b);
+  });
+}
+function renderStats(){
+  const answered=state.filter(s=>s.answer.length).length;
+  const marked=state.filter(s=>s.review).length;
+  const both=state.filter(s=>s.review&&s.answer.length).length;
+  $('answeredCount').textContent=answered;
+  $('notAnsweredCount').textContent=state.filter(s=>s.visited&&!s.answer.length).length;
+  $('notVisitedCount').textContent=state.filter(s=>!s.visited).length;
+  $('reviewCount').textContent=marked;
+  $('answeredReviewCount').textContent=both;
+}
+$('prevBtn').onclick=()=>visit(current-1);
+$('nextBtn').onclick=()=>{if(current<QUESTIONS.length-1)visit(current+1);else render()};
+$('reviewBtn').onclick=()=>{state[current].review=!state[current].review;render()};
+$('clearBtn').onclick=()=>{state[current].answer=[];render()};
+$('submitBtn').onclick=()=>{
+  const unanswered=state.filter(s=>!s.answer.length).length;
+  if(!confirm(`Submit your quiz now? ${unanswered} question(s) are unanswered. You cannot change answers after submission.`))return;
+  finishQuiz(false);
+};
+
+async function submitToGoogleSheets(name, email, scoreText) {
+  const statusEl = $('sheetSyncStatus');
+  if (!API_ENDPOINT_URL) return;
+
+  try {
+    // Send as URL-encoded form parameters (matches e.parameter in Google Apps Script)
+    const formData = new URLSearchParams();
+    formData.append("name", name);
+    formData.append("email", email);
+    formData.append("score", scoreText);
+
+    await fetch(API_ENDPOINT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      body: formData.toString()
+    });
+
+    if (statusEl) {
+      statusEl.className = "sync-banner ok";
+      statusEl.textContent = "✓ Result submitted to Google Sheets (Timestamp, Name, Email, Score recorded).";
+    }
+  } catch (err) {
+    console.error("Google Sheets submission failed:", err);
+    if (statusEl) {
+      statusEl.className = "sync-banner err";
+      statusEl.textContent = "⚠ Could not reach Google Sheets server. Please check your internet connection.";
+    }
+  }
+}
+
+function finishQuiz(timeUp){
+  submitted=true;clearInterval(clock);
+  candidateSession.submittedAt = new Date().toISOString();
+
+  const correct=QUESTIONS.filter((q,i)=>same(state[i].answer,q.answers)).length;
+  const attempted=state.filter(s=>s.answer.length).length;
+  const score=correct;
+  const scoreFormatted = `${score} / ${QUESTIONS.length}`;
+
+  const apiPayload = {
+    timestamp: candidateSession.submittedAt,
+    name: candidateSession.name,
+    email: candidateSession.email,
+    score: scoreFormatted
+  };
+
+  window.LATEST_QUIZ_API_PAYLOAD = apiPayload;
+  try {
+    localStorage.setItem('tneb_ae_last_submission', JSON.stringify(apiPayload));
+  } catch (err) {}
+
+  $('questionView').classList.add('hidden');
+  $('resultView').classList.remove('hidden');
+  $('resultView').innerHTML=`<div class="q-number">QUIZ ${timeUp?'TIME EXPIRED':'COMPLETED'} · ${candidateSession.name} (${candidateSession.email})</div>
+    <div class="score">${scoreFormatted}</div><p>Your score · +1 for each correct answer, 0 for incorrect or unanswered.</p>
+    <div id="sheetSyncStatus" class="sync-banner">Saving result to Google Sheets...</div>
+    <div class="result-grid"><div class="result-pill"><b>${correct}</b> Correct</div><div class="result-pill"><b>${attempted-correct}</b> Incorrect</div><div class="result-pill"><b>${QUESTIONS.length-attempted}</b> Unanswered</div></div>
+    <button class="primary" id="reviewAnswersBtn">Review answers &amp; explanations</button>
+    <div id="allExplanations" class="hidden"></div>`;
+  $('reviewAnswersBtn').onclick=showExplanations;
+  renderPalette();renderStats();
+
+  // Trigger Google Apps Script Web App call
+  submitToGoogleSheets(candidateSession.name, candidateSession.email, scoreFormatted);
+}
+
+function showExplanations(){
+  const root=$('allExplanations');root.classList.remove('hidden');root.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const userAns=state[i].answer;
+    const correct=same(userAns,q.answers);
+    const section=document.createElement('section');section.className='explanation';
+    const h=document.createElement('h3');
+    const userLabel=userAns.length?`Your answer: (${userAns.join(', ')})`:'Unanswered';
+    h.textContent=`Q${q.id}. ${q.prompt} · ${correct?'Correct':'Incorrect'} (${userLabel} · Correct: (${q.answers.join(', ')}))`;
+    section.append(h);
+    q.choices.forEach(c=>{
+      const isCorrect=q.answers.includes(c.key);
+      const isUserWrong=!isCorrect && userAns.includes(c.key);
+      const row=document.createElement('div');
+      row.className='explain-row '+(isCorrect?'good':(isUserWrong?'bad':''));
+      const strong=document.createElement('b');
+      strong.textContent=`(${c.key}) ${c.text}${isCorrect?' ✓ Correct':(isUserWrong?' ✗ Your choice':'')}`;
+      row.append(strong);
+      if(q.explanations[c.key]){
+        const exp=document.createTextNode(` — ${q.explanations[c.key]}`);
+        row.append(exp);
+      }
+      section.append(row);
+    });
+    root.append(section);
+  });
+}
+function tick(){
+  if(submitted)return;
+  remaining=Math.max(0,remaining-1);
+  const mm=String(Math.floor(remaining/60)).padStart(2,'0'),ss=String(remaining%60).padStart(2,'0');
+  $('timer').textContent=`${mm}:${ss}`;
+  $('timerBox').classList.toggle('warn',remaining<=300);
+  if(remaining===0)finishQuiz(true);
+}
+
+initHomePortal();
+</script>
+</body>
+</html>
